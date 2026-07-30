@@ -1,0 +1,25 @@
+{
+  "categorical_columns": [
+    "Formatted Date",
+    "Summary",
+    "Precip Type",
+    "Daily Summary"
+  ],
+  "numeric_columns": [
+    "Humidity",
+    "Temperature (C)",
+    "Apparent Temperature (C)",
+    "Wind Speed (km/h)",
+    "Wind Bearing (degrees)",
+    "Visibility (km)",
+    "Loud Cover",
+    "Pressure (millibars)"
+  ],
+  "target_column": "Recommendation",
+  "classes": [
+    "Avoid Irrigation",
+    "High Disease Risk - Avoid Spraying",
+    "Irrigate Today",
+    "Normal Conditions - No Action"
+  ]
+}

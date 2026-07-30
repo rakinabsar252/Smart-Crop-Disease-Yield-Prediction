@@ -1,0 +1,11 @@
+{
+  "categorical_columns": [],
+  "numeric_columns": [
+    "temp",
+    "N",
+    "P",
+    "K",
+    "Fertilizer"
+  ],
+  "target_column": "yeild"
+}
