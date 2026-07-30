@@ -1,3 +1,6 @@
 *.keras binary
-*.pkl binary
 *.h5 binary
+*.pkl binary
+*.joblib binary
+*.pt binary
+*.pth binary
