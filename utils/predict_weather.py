@@ -13,11 +13,13 @@ import streamlit as st
 
 from src import config
 from src.weather_preprocessing import PREPROCESSOR_PATH, LABEL_ENCODER_PATH, FEATURE_META_PATH
+from utils.model_downloader import ensure_model_file
 
 
 @st.cache_resource(show_spinner=False)
 def load_weather_model(model_key):
-    ckpt_path = os.path.join(config.WEATHER_MODELS_DIR, config.WEATHER_MODEL_REGISTRY[model_key]["filename"])
+    filename = config.WEATHER_MODEL_REGISTRY[model_key]["filename"]
+    ckpt_path = ensure_model_file(filename, config.WEATHER_MODELS_DIR)
     if not os.path.exists(ckpt_path):
         return None
     return joblib.load(ckpt_path)

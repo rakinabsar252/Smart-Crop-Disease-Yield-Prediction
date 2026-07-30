@@ -13,11 +13,13 @@ from PIL import Image
 
 from src import config
 from src.treatment_dict import get_treatment_info
+from utils.model_downloader import ensure_model_file
 
 
 @st.cache_resource(show_spinner=False)
 def load_model(model_key):
-    ckpt_path = os.path.join(config.MODELS_DIR, config.MODEL_REGISTRY[model_key]["filename"])
+    filename = config.MODEL_REGISTRY[model_key]["filename"]
+    ckpt_path = ensure_model_file(filename, config.MODELS_DIR)
     if not os.path.exists(ckpt_path):
         return None
     return tf.keras.models.load_model(ckpt_path)
